@@ -22,7 +22,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SKILL_DIR="$(dirname "$SCRIPT_DIR")"
 LAUNCH_SCRIPT="$SCRIPT_DIR/launch.mjs"
-METEORA_INVENT_DIR="${METEORA_INVENT_DIR:-/Users/austin/meteora-invent}"
+METEORA_INVENT_DIR="${METEORA_INVENT_DIR:-./meteora-invent}"
 
 # Default config path
 DEFAULT_CONFIG="$SKILL_DIR/templates/dbc-config-template.jsonc"
