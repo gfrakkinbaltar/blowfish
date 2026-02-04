@@ -3,3 +3,7 @@ keys/*.json
 !keys/.gitkeep
 *.env
 devnet-test.json
+
+# Claude
+.claude/
+.claude-memory/
