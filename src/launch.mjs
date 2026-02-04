@@ -73,6 +73,20 @@ function enforcePartnerFees(config) {
 // Output helpers — all output is JSON for agent consumption
 // ============================================================
 
+/**
+ * Convert a human-readable token amount to lamports/smallest-unit using string
+ * math. Avoids JavaScript floating-point precision loss (e.g. 0.1 * 10^9).
+ * Example: toLamports(1.5, 9) → BN("1500000000")
+ */
+function toLamports(amount, decimals) {
+  const str = String(amount);
+  const [whole, frac = ""] = str.split(".");
+  const paddedFrac = frac.padEnd(decimals, "0").slice(0, decimals);
+  // Strip leading zeros so BN doesn't misinterpret
+  const raw = (whole + paddedFrac).replace(/^0+/, "") || "0";
+  return new BN(raw);
+}
+
 function jsonOutput(data) {
   console.log(JSON.stringify(data, null, 2));
 }
@@ -88,6 +102,9 @@ function jsonError(message, details = {}) {
 // Config / Keypair loading
 // ============================================================
 
+// CLI --dry-run override (set in main(), applied by loadJsonFile)
+let _cliDryRun = false;
+
 async function loadJsonFile(filePath) {
   try {
     const raw = await fs.readFile(filePath, "utf-8");
@@ -97,7 +114,9 @@ async function loadJsonFile(filePath) {
     const stripped = raw
       .replace(/\/\*[\s\S]*?\*\//g, "")
       .replace(/("(?:[^"\\]|\\.)*")|\/\/.*$/gm, (match, str) => str || "");
-    return JSON.parse(stripped);
+    const parsed = JSON.parse(stripped);
+    if (_cliDryRun) parsed.dryRun = true;
+    return parsed;
   } catch (err) {
     jsonError(`Failed to load file: ${filePath}`, { cause: err.message });
   }
@@ -430,7 +449,9 @@ async function swap(configPath, baseMintStr) {
   );
   const quoteDecimals =
     quoteMintInfo?.value?.data?.parsed?.info?.decimals ?? 9;
-  const amountIn = new BN(config.dbcSwap.amountIn * 10 ** quoteDecimals);
+
+  // Convert amountIn to lamports using string math (avoids floating-point precision loss)
+  const amountIn = toLamports(config.dbcSwap.amountIn, quoteDecimals);
 
   // Get current time/slot for quote
   let currentPoint;
@@ -688,6 +709,9 @@ async function main() {
       if (value !== true) i++;
     }
   }
+
+  // Apply CLI --dry-run override to all config loads
+  if (flags['dry-run']) _cliDryRun = true;
 
   const configPath =
     flags.config ||

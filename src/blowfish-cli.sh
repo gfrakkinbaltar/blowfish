@@ -159,6 +159,7 @@ NODE_ARGS=()
 [ -n "$NETWORK" ] && NODE_ARGS+=(--network "$NETWORK")
 [ -n "$OUTPUT" ] && NODE_ARGS+=(--output "$OUTPUT")
 [ -n "$AMOUNT" ] && NODE_ARGS+=(--amount "$AMOUNT")
+[ -n "$DRY_RUN" ] && NODE_ARGS+=(--dry-run)
 
 case "$COMMAND" in
   create-config|create-pool|check-status|swap|claim-fees|generate-keypair|airdrop)
