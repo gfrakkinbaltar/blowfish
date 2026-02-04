@@ -612,7 +612,7 @@ async function claimFees(configPath, baseMintStr) {
 async function generateKeypair(outputPath, network) {
   const keypair = Keypair.generate();
   const keypairJson = JSON.stringify(Array.from(keypair.secretKey));
-  await fs.writeFile(outputPath, keypairJson);
+  await fs.writeFile(outputPath, keypairJson, { mode: 0o600, flag: 'wx' });
 
   const result = {
     success: true,
