@@ -1,0 +1,36 @@
+{
+  "name": "@neuko/blowfish",
+  "version": "1.0.0",
+  "description": "Launch tokens on Solana via Meteora Dynamic Bonding Curve. AI agent skill with 80/20 fee split — creator gets 80%, NEUKO launchpad gets 20%.",
+  "author": "NEUKO <austin@neuko.ai>",
+  "homepage": "https://github.com/NeukoAI/blowfish",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NeukoAI/blowfish"
+  },
+  "type": "module",
+  "scripts": {
+    "launch": "node src/launch.mjs",
+    "cli": "bash src/blowfish-cli.sh"
+  },
+  "files": [
+    "src/",
+    "templates/",
+    "SKILL.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@coral-xyz/anchor": "^0.31.1",
+    "@metaplex-foundation/mpl-token-metadata": "^2.13.0",
+    "@metaplex-foundation/umi": "^1.4.1",
+    "@metaplex-foundation/umi-bundle-defaults": "^1.4.1",
+    "@metaplex-foundation/umi-uploader-irys": "^1.4.1",
+    "@meteora-ag/dynamic-bonding-curve-sdk": "^1.5.0",
+    "@solana/spl-token": "^0.4.14",
+    "@solana/web3.js": "^1.98.4",
+    "bn.js": "^5.2.2",
+    "bs58": "^6.0.0"
+  },
+  "keywords": ["solana", "meteora", "dbc", "token-launch", "bonding-curve", "blowfish", "openclaw", "ai-agent", "neuko"],
+  "license": "MIT"
+}

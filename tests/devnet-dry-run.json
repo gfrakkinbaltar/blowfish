@@ -1,0 +1,69 @@
+{
+  "rpcUrl": "https://api.devnet.solana.com",
+  "dryRun": true,
+  "keypairFilePath": "./keys/devnet-test.json",
+  "computeUnitPriceMicroLamports": 100000,
+  "quoteMint": "So11111111111111111111111111111111111111112",
+  "dbcConfig": {
+    "buildCurveMode": 1,
+    "initialMarketCap": 30,
+    "migrationMarketCap": 500,
+    "totalTokenSupply": 1000000000,
+    "tokenBaseDecimal": 6,
+    "tokenQuoteDecimal": 9,
+    "migrationOption": 1,
+    "tokenType": 0,
+    "baseFeeParams": {
+      "baseFeeMode": 0,
+      "feeSchedulerParam": {
+        "startingFeeBps": 500,
+        "endingFeeBps": 100,
+        "numberOfPeriod": 10,
+        "totalDuration": 3600
+      }
+    },
+    "dynamicFeeEnabled": true,
+    "collectFeeMode": 0,
+    "creatorTradingFeePercentage": 50,
+    "activationType": 1,
+    "migrationFeeOption": 3,
+    "partnerLiquidityPercentage": 40,
+    "creatorLiquidityPercentage": 40,
+    "partnerPermanentLockedLiquidityPercentage": 10,
+    "creatorPermanentLockedLiquidityPercentage": 10,
+    "tokenUpdateAuthority": 1,
+    "leftover": 0,
+    "leftoverReceiver": "4E4HCUABpBsMehyA72nkWRnUJ2hjWXxUtQ5ezKidkze3",
+    "feeClaimer": "4E4HCUABpBsMehyA72nkWRnUJ2hjWXxUtQ5ezKidkze3",
+    "migrationFee": {
+      "feePercentage": 0,
+      "creatorFeePercentage": 0
+    },
+    "lockedVestingParams": {
+      "totalLockedVestingAmount": 0,
+      "numberOfVestingPeriod": 0,
+      "cliffUnlockAmount": 0,
+      "totalVestingDuration": 0,
+      "cliffDurationFromMigrationTime": 0
+    },
+    "poolCreationFee": 0
+  },
+  "dbcPool": {
+    "creator": "4E4HCUABpBsMehyA72nkWRnUJ2hjWXxUtQ5ezKidkze3",
+    "name": "Test Token",
+    "symbol": "TEST",
+    "metadata": {
+      "uri": "https://arweave.net/test-metadata-placeholder",
+      "description": "A test token for devnet",
+      "website": "https://example.com",
+      "twitter": "https://x.com/test",
+      "telegram": "https://t.me/test"
+    }
+  },
+  "dbcSwap": {
+    "amountIn": 0.1,
+    "slippageBps": 100,
+    "swapBaseForQuote": false,
+    "referralTokenAccount": null
+  }
+}

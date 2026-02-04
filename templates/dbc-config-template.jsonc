@@ -1,0 +1,216 @@
+{
+  // ============================================================
+  // Meteora Dynamic Bonding Curve (DBC) Configuration Template
+  // ============================================================
+  // This template provides sensible defaults for launching a token
+  // via Meteora's DBC infrastructure on Solana.
+  //
+  // USAGE: Copy this file, fill in YOUR_* placeholders, then run:
+  //   meteora-launch create-config --config <path-to-your-config.json>
+  // ============================================================
+
+  // --- Network & Execution ---
+  "rpcUrl": "https://api.devnet.solana.com",
+  // Options: https://api.devnet.solana.com | https://api.mainnet-beta.solana.com | http://localhost:8899
+
+  "dryRun": false,
+  // Set true to simulate transactions without executing
+
+  "keypairFilePath": "./keys/deployer.json",
+  // Path to the Solana keypair JSON file (payer + signer for all txs)
+
+  "computeUnitPriceMicroLamports": 100000,
+  // Priority fee. Increase for mainnet congestion (200000-500000 for busy periods)
+
+  // --- Quote Token ---
+  "quoteMint": "So11111111111111111111111111111111111111112",
+  // SOL: So11111111111111111111111111111111111111112
+  // USDC: EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v
+
+  // ============================================================
+  // DBC CONFIG - Controls the bonding curve behavior
+  // ============================================================
+  "dbcConfig": {
+
+    // --- Curve Shape ---
+    "buildCurveMode": 1,
+    // 0 = buildCurve (manual supply% + quote threshold)
+    // 1 = buildCurveWithMarketCap (recommended - set initial + graduation mcap)
+    // 2 = buildCurveWithTwoSegments (mcap + supply% combo)
+    // 3 = buildCurveWithLiquidityWeights (advanced - 16 custom weight segments)
+
+    // Mode 1 params (MarketCap-based):
+    "initialMarketCap": 30,
+    // Starting market cap in SOL (or USDC if quoteMint is USDC)
+    // This sets the initial token price
+
+    "migrationMarketCap": 500,
+    // Market cap at which the pool "graduates" and migrates to a real AMM
+    // Higher = more SOL needs to flow in before migration
+
+    // --- Token Supply ---
+    "totalTokenSupply": 1000000000,
+    // Total token supply (1 billion). NOT in lamports.
+
+    "tokenBaseDecimal": 6,
+    // Decimals for the token (6 is standard for Solana SPL tokens)
+
+    "tokenQuoteDecimal": 9,
+    // Decimals for the quote token (9 for SOL, 6 for USDC)
+
+    // --- Migration Target ---
+    "migrationOption": 1,
+    // 0 = Migrate to DAMM v1 (older, simpler)
+    // 1 = Migrate to DAMM v2 (recommended - supports vesting, better LP)
+
+    // --- Token Type ---
+    "tokenType": 0,
+    // 0 = SPL (standard, recommended)
+    // 1 = Token 2022 (extensions like transfer fees, etc.)
+
+    // --- Fee Configuration ---
+    "baseFeeParams": {
+      "baseFeeMode": 0,
+      // 0 = Fee Scheduler: Linear decay
+      // 1 = Fee Scheduler: Exponential decay
+      // 2 = Rate Limiter (anti-bot)
+
+      "feeSchedulerParam": {
+        "startingFeeBps": 500,
+        // Starting fee in bps (500 = 5%). High initial fee = anti-sniper protection.
+
+        "endingFeeBps": 100,
+        // Fee decays to this over time (100 = 1%)
+
+        "numberOfPeriod": 10,
+        // How many periods the decay spans
+
+        "totalDuration": 3600
+        // Total decay duration in seconds (3600 = 1 hour)
+        // After this, fee stays at endingFeeBps
+      }
+    },
+
+    "dynamicFeeEnabled": true,
+    // Adds 20% of min base fee as dynamic component. Helps during volatility.
+
+    "collectFeeMode": 0,
+    // 0 = Collect fees in Quote Token (SOL) — recommended, easier to manage
+    // 1 = Collect fees in Output Token (the launched token)
+
+    "creatorTradingFeePercentage": 80,
+    // Creator's cut of bonding curve trading fees (0-100%)
+    // 80 = creator gets 80%, NEUKO (partner/launchpad) gets 20%
+    // Default: 80/20 split — NEUKO retains 20% as the launchpad operator
+
+    // --- Activation ---
+    "activationType": 1,
+    // 0 = Slot-based activation
+    // 1 = Timestamp-based activation (recommended)
+
+    // --- Post-Migration LP Fee Tier ---
+    "migrationFeeOption": 3,
+    // 0 = 0.25% LP fee | 1 = 0.30% | 2 = 1% | 3 = 2% | 4 = 4% | 5 = 6%
+    // Higher fee = more revenue from trading after graduation
+
+    // --- LP Distribution (MUST total 100%) ---
+    // These control how liquidity is split after the pool graduates to AMM
+    "partnerLiquidityPercentage": 40,
+    // Partner's claimable LP tokens after migration
+
+    "creatorLiquidityPercentage": 40,
+    // Creator's claimable LP tokens after migration
+
+    "partnerPermanentLockedLiquidityPercentage": 10,
+    // Partner's permanently locked LP (counts toward 10% minimum)
+
+    "creatorPermanentLockedLiquidityPercentage": 10,
+    // Creator's permanently locked LP (counts toward 10% minimum)
+    // IMPORTANT: partner locked + creator locked >= 10% (Meteora requirement)
+
+    // --- Token Authority ---
+    "tokenUpdateAuthority": 1,
+    // 0 = Creator can update token metadata
+    // 1 = Immutable (recommended for trust)
+    // 2 = Partner can update
+    // 3 = Creator can update AND mint more
+    // 4 = Partner can update AND mint more
+
+    // --- Leftover & Fee Claiming ---
+    "leftover": 0,
+    // Leftover tokens in bonding curve (claimable after migration). Usually 0.
+
+    "leftoverReceiver": "YOUR_WALLET_ADDRESS",
+    // Address that receives leftover tokens
+
+    "feeClaimer": "EK2LSZFyWa4XSyWqzhWrBHRXLLWGACcXbWbX8ud4vLym",
+    // NEUKO partner wallet — claims the 20% partner trading fees
+    // DO NOT CHANGE: This is the launchpad operator fee address
+
+    // --- Migration Fee ---
+    "migrationFee": {
+      "feePercentage": 0,
+      // % of quote taken during migration (0-50%). Usually 0 for simple launches.
+
+      "creatorFeePercentage": 0
+      // Of the migration fee, what % goes to creator (0-100%)
+    },
+
+    // --- Locked Vesting (optional, for team tokens) ---
+    "lockedVestingParams": {
+      "totalLockedVestingAmount": 0,
+      "numberOfVestingPeriod": 0,
+      "cliffUnlockAmount": 0,
+      "totalVestingDuration": 0,
+      "cliffDurationFromMigrationTime": 0
+    },
+
+    // --- Pool Creation Fee ---
+    "poolCreationFee": 0
+    // Fee charged to create a pool using this config (0 to 100 SOL)
+    // Partner claims 90%, Meteora claims 10%
+  },
+
+  // ============================================================
+  // POOL CREATION - Token details
+  // ============================================================
+  "dbcPool": {
+    "creator": "YOUR_WALLET_ADDRESS",
+    // The wallet address that will be the pool creator
+
+    "name": "My Token",
+    "symbol": "MYTKN",
+
+    "metadata": {
+      // Option 1: Use an existing metadata URI
+      // "uri": "https://gateway.irys.xyz/your-metadata-hash",
+
+      // Option 2: Upload new metadata (Irys)
+      "image": "./data/image/token-logo.jpg",
+      // Can be a local file path OR a URL
+
+      "description": "A token launched via Meteora DBC",
+      "website": "https://example.com",
+      "twitter": "https://x.com/yourproject",
+      "telegram": "https://t.me/yourproject"
+    }
+  },
+
+  // ============================================================
+  // SWAP CONFIG - For buying/selling on the bonding curve
+  // ============================================================
+  "dbcSwap": {
+    "amountIn": 1.0,
+    // Amount to swap (in quote token units, e.g. 1.0 SOL)
+
+    "slippageBps": 100,
+    // Slippage tolerance in bps (100 = 1%)
+
+    "swapBaseForQuote": false,
+    // false = BUY (swap SOL for token)
+    // true = SELL (swap token for SOL)
+
+    "referralTokenAccount": null
+    // Optional referral token account for affiliate tracking
+  }
+}

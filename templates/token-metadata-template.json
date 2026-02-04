@@ -1,0 +1,23 @@
+{
+  "name": "My Token",
+  "symbol": "MYTKN",
+  "description": "A community token launched via Meteora Dynamic Bonding Curve on Solana.",
+  "image": "",
+  "external_url": "https://example.com",
+  "attributes": [],
+  "properties": {
+    "files": [
+      {
+        "uri": "",
+        "type": "image/png"
+      }
+    ],
+    "category": "currency",
+    "creators": []
+  },
+  "extensions": {
+    "website": "https://example.com",
+    "twitter": "https://x.com/yourproject",
+    "telegram": "https://t.me/yourproject"
+  }
+}
